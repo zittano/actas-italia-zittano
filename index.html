@@ -328,6 +328,59 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:#1e293b;min-hei
 .envio-n{font-weight:700;color:#1a1f6e}
 .envio-m{font-size:12px;color:#64748b}
 @media (max-width:640px){.mod-grid{grid-template-columns:1fr}.filtros-estado{gap:6px}.fchip{font-size:11px;padding:5px 10px}}
+
+/* ============ PEC COMUNAS (solo Belén y Germán) ============ */
+.pec-chip{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:700;cursor:pointer;border:1.5px solid;white-space:nowrap;line-height:1.6;font-family:"DM Sans",sans-serif;transition:transform .15s}
+.pec-chip:hover{transform:translateY(-1px)}
+.pec-chip .pd{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.pec-verde{background:#e6f7ee;color:#047857;border-color:#86efac}
+.pec-amarillo{background:#fef6d8;color:#a16207;border-color:#fcd34d}
+.pec-rojo{background:#fdecea;color:#b91c1c;border-color:#fca5a5}
+.pec-gris{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.pec-hdr-verde{background:linear-gradient(135deg,#065f46,#059669)!important}
+.pec-hdr-amarillo{background:linear-gradient(135deg,#92400e,#d97706)!important}
+.pec-hdr-rojo{background:linear-gradient(135deg,#7f1d1d,#c0392b)!important}
+.pec-hdr-gris{background:linear-gradient(135deg,#1a1f6e,#2d35a8)!important}
+.pec-mod{max-width:760px}
+.pec-hacer{background:linear-gradient(135deg,#eef2ff,#e0f2fe);border:2px solid #1a1f6e;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.pec-hacer .t{font-size:11px;font-weight:800;letter-spacing:1px;color:#1a1f6e;text-transform:uppercase;margin-bottom:6px}
+.pec-hacer .x{font-size:15px;font-weight:600;color:#0f172a;line-height:1.45}
+.pec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pec-tile{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.pec-tile .l{font-size:10.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.pec-tile .v{font-size:13.5px;color:#0f172a;line-height:1.4}
+.pec-tile.alerta{background:#fef6d8;border-color:#fcd34d}
+.pec-tile.mal{background:#fdecea;border-color:#fca5a5}
+.pec-tile.bien{background:#e6f7ee;border-color:#86efac}
+.pec-sec{font-size:11px;font-weight:800;color:#1a1f6e;text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
+.pec-hist{background:#fff;border-left:4px solid #1a5c9e;padding:10px 12px;border-radius:0 10px 10px 0;font-size:13px;color:#334155;line-height:1.55;box-shadow:0 1px 4px rgba(26,31,110,.06)}
+.pec-mails{display:flex;flex-wrap:wrap;gap:6px}
+.pec-mail{display:inline-flex;align-items:center;gap:6px;background:#eef2ff;color:#1a1f6e;border:1px solid #c7d2fe;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+.pec-mail:hover{background:#e0e7ff}
+.pec-actas{display:flex;flex-direction:column;gap:6px}
+.pec-acta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px}
+.pec-edit .mod-f{margin-bottom:10px}
+.pec-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.pec-kpi{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent;transition:all .15s}
+.pec-kpi:hover{border-color:#c7d2fe}
+.pec-kpi .n{font-family:"DM Serif Display",serif;font-size:30px;color:#1a1f6e;line-height:1}
+.pec-kpi .k{font-size:12px;font-weight:700;color:#64748b;margin-top:4px}
+.pec-filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.pec-filtros .fchip.on{background:#1a1f6e;color:#fff;border-color:#1a1f6e}
+.pec-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pec-card{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:all .15s;display:flex;flex-direction:column;border-top:5px solid #cbd5e1}
+.pec-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.pec-card.verde{border-top-color:#10b981}.pec-card.amarillo{border-top-color:#f59e0b}.pec-card.rojo{border-top-color:#dc2626}.pec-card.gris{border-top-color:#94a3b8}
+.pec-card .ch{padding:12px 14px 6px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pec-card .nm{font-weight:800;color:#1a1f6e;font-size:15px}
+.pec-card .rg{font-size:11px;color:#64748b;font-weight:600}
+.pec-card .tags{padding:0 14px;display:flex;gap:5px;flex-wrap:wrap}
+.pec-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#334155}
+.pec-tag.busta{background:#fef3c7;color:#b45309}.pec-tag.cour{background:#ede9fe;color:#6d28d9}.pec-tag.plata{background:#fee2e2;color:#b91c1c}.pec-tag.actas{background:#1a1f6e;color:#fff}
+.pec-card .qh{padding:10px 14px;font-size:13px;color:#0f172a;line-height:1.45;flex:1}
+.pec-card .cf{padding:8px 14px;background:#f8fafc;border-top:1px solid #eef1f7;font-size:11px;color:#64748b;display:flex;justify-content:space-between;gap:8px}
+.pec-vacio{text-align:center;color:#94a3b8;padding:50px}
+@media (max-width:900px){.pec-kpis{grid-template-columns:repeat(2,1fr)}.pec-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -360,6 +413,7 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:#1e293b;min-hei
 <button class="htab" onclick="cambiar('euros')" data-tab="euros">💶 Comunas - Euros</button>
 <button class="htab" onclick="cambiar('cercania')" data-tab="cercania">🧭 Cercanía</button>
 <button class="htab" id="tab-admin" style="display:none" onclick="cambiar('admin')" data-tab="admin">🗺️ Comunas Admin <span class="admin-badge">🔒</span></button>
+<button class="htab" id="tab-pec" style="display:none" onclick="cambiar('pec')" data-tab="pec">📬 PEC Comunas <span class="admin-badge">🔒</span></button>
 </div>
 <div class="user-chip" id="user-chip" style="display:none">👤 <span id="user-name"></span><button type="button" onclick="cambiarUsuario()" title="Cerrar sesión y entrar con otro usuario">Salir</button></div>
 <div class="gchip">
@@ -491,6 +545,28 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:#1e293b;min-hei
 </div>
 </div>
 
+
+<!-- VISTA PEC COMUNAS (solo Belén y Germán) -->
+<div class="view" id="v-pec">
+<div class="vbody">
+<div class="admin-header" style="background:linear-gradient(135deg,#0f1442,#1a1f6e 55%,#1a5c9e)">
+  <div>
+    <h2>📬 Comunas según la PEC</h2>
+    <p>Todo lo que respondieron por PEC: si piden busta, cómo pedir, cuánto tardan, cuánto cobran y qué hacer</p>
+  </div>
+  <div class="admin-badge-header">🔒 SOLO BELU Y GER</div>
+</div>
+<div class="pec-kpis" id="pec-kpis"></div>
+<div class="pec-filtros" id="pec-filtros"></div>
+<div class="toolbar">
+<div class="search-box">
+<input type="search" id="s-pec" name="buscar-pec" autocomplete="off" placeholder="🔍 Buscar comuna, región o mail..." oninput="renderPEC()">
+</div>
+</div>
+<div class="pec-cards" id="pec-cards"></div>
+</div>
+</div>
+
 <!-- LOGIN MODAL -->
 <div class="login-overlay" id="login-overlay">
 <div class="login-card">
@@ -560,6 +636,16 @@ body{font-family:"DM Sans",sans-serif;background:var(--bg);color:#1e293b;min-hei
 <div class="mod">
 <div class="mod-h"><div><h3>📦 Envíos desde Italia</h3><div class="sub">Las actas que viajan juntas. Actualizalas todas de un clic.</div></div><button class="mod-x" onclick="cerrarMod('mod-envios')">✕</button></div>
 <div class="mod-b" id="envios-lista"></div>
+</div>
+</div>
+
+
+<!-- MODAL: FICHA PEC DE LA COMUNA (solo Belén y Germán) -->
+<div class="mod-ov" id="mod-pec" onclick="if(event.target===this)cerrarMod('mod-pec')">
+<div class="mod pec-mod">
+<div class="mod-h" id="mp-h"><div><h3 id="mp-tit"></h3><div class="sub" id="mp-sub"></div></div><button class="mod-x" onclick="cerrarMod('mod-pec')">✕</button></div>
+<div class="mod-b" id="mp-b"></div>
+<div class="mod-foot"><button class="btn-mod sec" id="mp-edit-btn" onclick="editarPEC()">✏️ Editar ficha</button><button class="btn-mod pri" id="mp-save-btn" style="display:none" onclick="guardarPEC()">💾 Guardar</button><button class="btn-mod sec" onclick="cerrarMod('mod-pec')">Cerrar</button></div>
 </div>
 </div>
 
@@ -759,6 +845,8 @@ function cambiar(v) {
 function actualizarContador() {
   if (V === 'euros') {
     document.getElementById('cnt').textContent = D.comunas ? D.comunas.length : 0;
+  } else if (V === 'pec') {
+    document.getElementById('cnt').textContent = PEC.filter(p => p.tipo === 'comune').length;
   } else {
     document.getElementById('cnt').textContent = D[V] ? D[V].length : 0;
   }
@@ -859,7 +947,7 @@ ${Object.keys(PROVINCIAS_ITALIA).map(p => `<option value="${p}" ${isEdit.provinc
 <td><strong>${a.avo||a.persona||''}</strong></td>
 <td style="font-size:12px;color:var(--gr)">${a.padres||'-'}</td>
 <td style="font-size:12px">${a.fechaHecho||'-'}</td>
-<td style="color:var(--az);font-weight:600">${a.comuna||''}${esI(a.comuna||'')?bI():''}</td>
+<td style="color:var(--az);font-weight:600">${a.comuna||''}${esI(a.comuna||'')?bI():''}${pecChip(a.comuna)}</td>
 <td style="font-size:11px;color:#7c3aed;font-weight:600">${a.provincia||'-'}</td>
 <td><span class="tipo-badge ${tipoCls}">${a.tipo||''}</span></td>
 <td style="color:var(--az);font-weight:600">${a.parentesco||'-'}</td>
@@ -1278,6 +1366,9 @@ async function entrarComo(user) {
   document.getElementById('user-name').textContent = gestorActual || 'Sin nombre';
   document.getElementById('user-chip').style.display = 'flex';
   document.getElementById('tab-admin').style.display = rolActual === 'admin' ? 'flex' : 'none';
+  document.getElementById('tab-pec').style.display = rolActual === 'admin' ? 'flex' : 'none';
+  // Fichas PEC (solo Belén y Germán): cuando llegan, se re-dibujan las tablas con el chip de cada comuna
+  if (rolActual === 'admin') cargarPEC().then(() => { try { render('proceso'); render('finalizados'); } catch (e) {} });
   cargarDatos();
   return true;
 }
@@ -2054,8 +2145,213 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarMod(
     });
   }
 })();
+
+// =============================================
+// PEC COMUNAS — lo que respondió cada comuna por PEC (solo Belén y Germán)
+// La tabla comunas_pec tiene RLS: al resto del equipo la base no le devuelve nada.
+// =============================================
+let PEC = [], PEC_IDX = {}, PEC_KEYS = [], PEC_PROV = null, pecFiltro = 'accion', pecActual = null;
+const PEC_SEM = {
+  verde:    { lbl: 'Fluye',       ico: '🟢', txt: 'responde y manda sin vueltas' },
+  amarillo: { lbl: 'Con vueltas', ico: '🟡', txt: 'responde, pero con condiciones' },
+  rojo:     { lbl: 'Trabada',     ico: '🔴', txt: 'no responde, rechaza o cobra caro' },
+  gris:     { lbl: 'Sin datos',   ico: '⚪', txt: 'solo acuse automático o pedido reciente' }
+};
+const PEC_BUSTA = {
+  si: '✉️ Sí: hay que mandar busta preaffrancata',
+  no: '✅ No: el papel lo mandan ellos',
+  corriere: '🚚 No envían: hay que mandar courier a retirar',
+  pago_envio: '💶 Cobran el envío por transferencia'
+};
+const PEC_ORDEN = { rojo: 0, amarillo: 1, gris: 2, verde: 3 };
+function zClave(t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’'`\-]/g, ' ').replace(/[^a-z]+/g, ' ').trim(); }
+function esAdminPEC() { return rolActual === 'admin'; }
+function fmtD(d) { if (!d) return '—'; const [y, m, dd] = String(d).slice(0, 10).split('-'); return `${dd}/${m}/${y.slice(2)}`; }
+
+async function cargarPEC() {
+  if (!esAdminPEC()) return;
+  const { data, error } = await sb.from('comunas_pec').select('*');
+  if (error) { console.warn('PEC:', error.message); return; }
+  PEC = data || []; PEC_IDX = {};
+  PEC.forEach(p => {
+    if (p.tipo !== 'comune') return;
+    PEC_IDX[p.clave] = p;
+    (p.aliases || []).forEach(a => { PEC_IDX[zClave(a)] = p; });
+  });
+  PEC_KEYS = Object.keys(PEC_IDX).sort((a, b) => b.length - a.length);
+  PEC_PROV = new Set([...Object.keys(PROVINCIAS_ITALIA), ...Object.values(PROVINCIAS_ITALIA).flat(), 'Italia', 'Napoles', 'Venecia', 'Pavia', 'Leco', 'Sicilia', 'Calabria'].map(zClave));
+}
+
+// Encuentra la ficha PEC de lo que esté escrito en "Comuna" (ej: "Rombiolo, Vibo Valentia", "Matera, Tricarico")
+function pecDe(comuna) {
+  if (!comuna || !PEC.length) return null;
+  const segs = String(comuna).replace(/^[\s:]+/, '').split(/[,()\/]|\s-\s|\s+o\s+/i).map(zClave).filter(Boolean);
+  if (!segs.length) return null;
+  const s0 = segs[0].replace(/^(comune di|provincia de|provincia di|prov de|prov)\s+/, '');
+  if (PEC_IDX[s0]) return PEC_IDX[s0];
+  const t0 = ' ' + s0 + ' ';
+  for (const k of PEC_KEYS) { if (k.length >= 5 && t0.includes(' ' + k + ' ')) return PEC_IDX[k]; }
+  for (const s of segs.slice(1)) { if (PEC_IDX[s] && !(PEC_PROV && PEC_PROV.has(s))) return PEC_IDX[s]; }
+  return null;
+}
+
+// Chip que aparece debajo de la comuna en cada acta
+function pecChip(comuna) {
+  if (!esAdminPEC()) return '';
+  const p = pecDe(comuna); if (!p) return '';
+  const s = PEC_SEM[p.semaforo] || PEC_SEM.gris;
+  const bits = [s.lbl];
+  if (p.pide_busta === 'si') bits.push('✉️ busta');
+  else if (p.pide_busta === 'corriere') bits.push('🚚 courier');
+  else if (p.pide_busta === 'pago_envio') bits.push('💶 envío');
+  if (p.costo && p.pide_busta !== 'pago_envio') bits.push('💶');
+  if (p.demora_dias != null) bits.push('~' + p.demora_dias + 'd');
+  return `<br><span class="pec-chip pec-${p.semaforo || 'gris'}" onclick="event.stopPropagation();abrirPEC('${p.clave}')" title="👉 ${esc(p.que_hacer || '')}"><span class="pd"></span>${esc(bits.join(' · '))}</span>`;
+}
+
+function actasPECde(p) { return (D.proceso || []).filter(a => pecDe(a.comuna) === p); }
+
+function abrirPEC(clave) {
+  const p = PEC.find(x => x.clave === clave); if (!p) return;
+  pecActual = p;
+  const s = PEC_SEM[p.semaforo] || PEC_SEM.gris;
+  document.getElementById('mp-h').className = 'mod-h pec-hdr-' + (p.semaforo || 'gris');
+  document.getElementById('mp-tit').textContent = `${s.ico} ${p.comuna}${p.sigla ? ' (' + p.sigla + ')' : ''}`;
+  document.getElementById('mp-sub').textContent = `${p.region || ''} · ${s.lbl}: ${s.txt}`;
+  const actas = actasPECde(p);
+  const tile = (l, v, cls = '') => `<div class="pec-tile ${cls}"><div class="l">${l}</div><div class="v">${v}</div></div>`;
+  const dem = p.demora_dias;
+  document.getElementById('mp-b').innerHTML = `
+    <div class="pec-hacer"><div class="t">👉 Qué hacer</div><div class="x">${esc(p.que_hacer || '—')}</div></div>
+    <div class="pec-grid">
+      ${tile('✉️ ¿Pide busta?', esc(PEC_BUSTA[p.pide_busta] || '— Todavía no lo sabemos'), p.pide_busta === 'si' ? 'alerta' : (p.pide_busta === 'no' ? 'bien' : (p.pide_busta ? 'alerta' : '')))}
+      ${tile('⏱️ Cuánto tardan', dem != null ? `~${dem} día${dem === 1 ? '' : 's'} en contestar` : '— Sin respuesta de fondo todavía', dem == null ? 'mal' : (dem <= 7 ? 'bien' : (dem > 30 ? 'mal' : '')))}
+      ${tile('📨 Cómo se pide', esc(p.como_pedir || 'PEC'))}
+      ${tile('📦 Cómo entregan', esc(p.entrega || '—'))}
+      ${tile('💶 Costo', esc(p.costo || 'No cobraron / no lo dijeron'), p.costo ? 'mal' : '')}
+      ${tile('📋 Qué piden', esc(p.requisitos || 'Nada especial'))}
+      ${tile('📊 Pedidos / respuestas', `${p.n_pedidos || 0} enviados · ${p.n_respuestas || 0} respuestas de fondo`, (p.n_pedidos > 0 && !p.n_respuestas) ? 'mal' : '')}
+      ${tile('📅 Último pedido → respuesta', `${fmtD(p.ultimo_pedido)} → ${fmtD(p.ultima_respuesta)}`)}
+    </div>
+    <div class="pec-sec">📧 Mails (tocá para copiar)</div>
+    <div class="pec-mails">${(p.emails || []).map(m => `<span class="pec-mail" onclick="copiarPEC('${esc(m)}')">📋 ${esc(m)}</span>`).join('') || '<span style="color:#94a3b8">—</span>'}</div>
+    <div class="pec-sec">🗂️ Qué pasó en la PEC</div>
+    <div class="pec-hist">${esc(p.resumen || '—')}</div>
+    <div class="pec-sec">📌 Actas en proceso de esta comuna (${actas.length})</div>
+    <div class="pec-actas">${actas.length ? actas.map(a => `<div class="pec-acta"><span><b>${esc(a.avo || a.persona || '')}</b> · ${esc(a.tipo || '')}${a.solicitante ? ' · ' + esc(a.solicitante) : ''}</span><span style="color:#64748b">${fmt(a.fecha)}</span></div>`).join('') : '<span style="color:#94a3b8;font-size:13px">Ninguna en proceso.</span>'}</div>
+    <div style="font-size:11px;color:#94a3b8;margin-top:12px">Fuente: ${esc(p.fuente || 'PEC')} · actualizado ${fmtD(p.updated_at)} · 🔒 solo Belu y Ger</div>`;
+  document.getElementById('mp-edit-btn').style.display = '';
+  document.getElementById('mp-save-btn').style.display = 'none';
+  document.getElementById('mod-pec').classList.add('on');
+}
+
+function copiarPEC(m) {
+  if (navigator.clipboard) navigator.clipboard.writeText(m).then(() => toast('Copiado: ' + m)).catch(() => toast(m));
+  else toast(m);
+}
+
+function editarPEC() {
+  const p = pecActual; if (!p) return;
+  const opt = (v, l, cur) => `<option value="${v}" ${(cur || '') === v ? 'selected' : ''}>${l}</option>`;
+  document.getElementById('mp-b').innerHTML = `<div class="pec-edit"><div class="mod-grid">
+    <div class="mod-f"><label>Semáforo</label><select id="pe-sem">${Object.entries(PEC_SEM).map(([k, s]) => opt(k, s.ico + ' ' + s.lbl, p.semaforo)).join('')}</select></div>
+    <div class="mod-f"><label>¿Pide busta?</label><select id="pe-busta">${opt('', '— No sabemos', p.pide_busta)}${Object.entries(PEC_BUSTA).map(([k, l]) => opt(k, l, p.pide_busta)).join('')}</select></div>
+    <div class="mod-f"><label>Cuánto tardan (días)</label><input type="number" min="0" id="pe-dem" value="${p.demora_dias ?? ''}"></div>
+    <div class="mod-f"><label>Costo</label><input id="pe-costo" value="${esc(p.costo || '')}"></div>
+    <div class="mod-f mod-full"><label>👉 Qué hacer</label><textarea id="pe-qh">${esc(p.que_hacer || '')}</textarea></div>
+    <div class="mod-f mod-full"><label>Cómo se pide</label><input id="pe-cp" value="${esc(p.como_pedir || '')}"></div>
+    <div class="mod-f mod-full"><label>Cómo entregan</label><input id="pe-en" value="${esc(p.entrega || '')}"></div>
+    <div class="mod-f mod-full"><label>Qué piden</label><input id="pe-rq" value="${esc(p.requisitos || '')}"></div>
+    <div class="mod-f mod-full"><label>Mails (separados por coma)</label><input id="pe-em" value="${esc((p.emails || []).join(', '))}"></div>
+    <div class="mod-f mod-full"><label>Qué pasó en la PEC</label><textarea id="pe-rs" style="min-height:110px">${esc(p.resumen || '')}</textarea></div>
+  </div></div>`;
+  document.getElementById('mp-edit-btn').style.display = 'none';
+  document.getElementById('mp-save-btn').style.display = '';
+}
+
+async function guardarPEC() {
+  const p = pecActual; if (!p) return;
+  const g = id => document.getElementById(id).value.trim();
+  const upd = {
+    semaforo: g('pe-sem') || null, pide_busta: g('pe-busta') || null,
+    demora_dias: g('pe-dem') === '' ? null : parseInt(g('pe-dem'), 10),
+    costo: g('pe-costo') || null, que_hacer: g('pe-qh') || null, como_pedir: g('pe-cp') || null,
+    entrega: g('pe-en') || null, requisitos: g('pe-rq') || null,
+    emails: g('pe-em').split(/[,;\s]+/).filter(x => x.includes('@')),
+    resumen: g('pe-rs') || null, fuente: 'PEC + editado por ' + (gestorActual || 'admin'),
+    updated_at: new Date().toISOString()
+  };
+  const { error } = await sb.from('comunas_pec').update(upd).eq('clave', p.clave);
+  if (error) { toast('No se pudo guardar: ' + error.message, 'err'); return; }
+  Object.assign(p, upd);
+  toast('Ficha guardada ✓');
+  abrirPEC(p.clave);
+  if (V === 'pec') renderPEC();
+  render('proceso');
+}
+
+const PEC_FILTROS = [
+  ['accion', '📌 Con actas en proceso'], ['todas', 'Todas'], ['rojo', '🔴 Trabadas'], ['busta', '✉️ Piden busta'],
+  ['corriere', '🚚 Courier'], ['plata', '💶 Cobran'], ['verde', '🟢 Fluyen'], ['gris', '⚪ Sin datos'], ['otro', '🏛️ Consulados y archivos']
+];
+
+function renderPEC() {
+  const comunas = PEC.filter(p => p.tipo === 'comune');
+  const actasPor = new Map();
+  (D.proceso || []).forEach(a => { const p = pecDe(a.comuna); if (p) actasPor.set(p, (actasPor.get(p) || 0) + 1); });
+  const nAct = p => actasPor.get(p) || 0;
+  const kp = [
+    [comunas.length, 'comunas con ficha', 'todas'],
+    [comunas.filter(p => nAct(p) > 0).length, '📌 con actas en proceso', 'accion'],
+    [comunas.filter(p => p.semaforo === 'rojo').length, '🔴 trabadas', 'rojo'],
+    [comunas.filter(p => p.pide_busta === 'si').length, '✉️ piden busta', 'busta'],
+    [comunas.filter(p => p.costo).length, '💶 cobran', 'plata']
+  ];
+  document.getElementById('pec-kpis').innerHTML = kp.map(([n, l, f]) => `<div class="pec-kpi" onclick="pecFiltro='${f}';renderPEC()"><div class="n">${n}</div><div class="k">${l}</div></div>`).join('');
+  document.getElementById('pec-filtros').innerHTML = PEC_FILTROS.map(([f, l]) => `<button class="fchip ${pecFiltro === f ? 'on' : ''}" onclick="pecFiltro='${f}';renderPEC()">${l}</button>`).join('');
+  const q = zClave(document.getElementById('s-pec').value);
+  let list = PEC.filter(p => {
+    if (pecFiltro === 'otro') { if (p.tipo !== 'otro') return false; }
+    else {
+      if (p.tipo !== 'comune') return false;
+      if (pecFiltro === 'accion' && !nAct(p)) return false;
+      if (['rojo', 'verde', 'gris'].includes(pecFiltro) && p.semaforo !== pecFiltro) return false;
+      if (pecFiltro === 'busta' && p.pide_busta !== 'si') return false;
+      if (pecFiltro === 'corriere' && p.pide_busta !== 'corriere') return false;
+      if (pecFiltro === 'plata' && !p.costo) return false;
+    }
+    if (q) { const hay = zClave([p.comuna, p.region, p.sigla, (p.emails || []).join(' '), p.que_hacer, p.resumen].join(' ')); if (!hay.includes(q)) return false; }
+    return true;
+  });
+  list.sort((a, b) => (nAct(b) - nAct(a)) || ((PEC_ORDEN[a.semaforo] ?? 9) - (PEC_ORDEN[b.semaforo] ?? 9)) || a.comuna.localeCompare(b.comuna));
+  const box = document.getElementById('pec-cards');
+  if (!list.length) { box.innerHTML = '<div class="pec-vacio">📭 Nada con este filtro</div>'; return; }
+  box.innerHTML = list.map(p => {
+    const s = PEC_SEM[p.semaforo] || PEC_SEM.gris; const n = nAct(p);
+    const tags = [
+      n ? `<span class="pec-tag actas">📌 ${n} en proceso</span>` : '',
+      p.pide_busta === 'si' ? '<span class="pec-tag busta">✉️ busta</span>' : '',
+      p.pide_busta === 'corriere' ? '<span class="pec-tag cour">🚚 courier</span>' : '',
+      p.pide_busta === 'no' ? '<span class="pec-tag">✅ mandan ellos</span>' : '',
+      p.costo ? '<span class="pec-tag plata">💶 cobra</span>' : ''
+    ].join('');
+    return `<div class="pec-card ${p.semaforo || 'gris'}" onclick="abrirPEC('${p.clave}')">
+      <div class="ch"><div><div class="nm">${esc(p.comuna)}${p.sigla ? ' (' + esc(p.sigla) + ')' : ''}</div><div class="rg">${esc(p.region || '')}</div></div><span class="pec-chip pec-${p.semaforo || 'gris'}" style="margin:0"><span class="pd"></span>${s.lbl}</span></div>
+      <div class="tags">${tags}</div>
+      <div class="qh">👉 ${esc(p.que_hacer || '—')}</div>
+      <div class="cf"><span>⏱️ ${p.demora_dias != null ? '~' + p.demora_dias + (p.demora_dias === 1 ? ' día' : ' días') : 'sin respuesta'}</span><span>📤 ${p.n_pedidos || 0} · 📥 ${p.n_respuestas || 0}</span><span>últ. pedido ${fmtD(p.ultimo_pedido)}</span></div>
+    </div>`;
+  }).join('');
+}
+
+const _cambiarPrevPEC = window.cambiar;
+window.cambiar = async function(v) {
+  if (v === 'pec') { if (!PEC.length) await cargarPEC(); renderPEC(); }
+  return _cambiarPrevPEC(v);
+};
+
 // Limpia cualquier texto que el navegador haya autocompletado en los buscadores
-['s-proceso','s-finalizados','search-admin'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+['s-proceso','s-finalizados','search-admin','s-pec'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
 // Si ya había una sesión abierta (por ejemplo, del Sistema), entra directo
 sb.auth.getSession().then(async ({ data }) => {
   if (data && data.session && await entrarComo(data.session.user)) return;
