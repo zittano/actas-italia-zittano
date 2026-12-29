@@ -2431,8 +2431,19 @@ const PEC_EST = {
   revisar:       { ico: '🔎', lbl: 'Revisar respuesta',  cls: 'pe-alerta' }
 };
 const TIPO_IT = { 'Nacimiento': 'nascita', 'Matrimonio': 'matrimonio', 'Defunción': 'morte', 'Bautismo': 'battesimo' };
-const DIR_ITALIA_DEF = 'Melisa Carucho – Lungo Dora Agrigento 77, 10152 Torino (TO)';
-function dirItalia() { try { return localStorage.getItem('zit_dir_italia') || DIR_ITALIA_DEF; } catch (e) { return DIR_ITALIA_DEF; } }
+const NOMBRE_DEST = 'Maria Belén Daniela Loccisano';
+const CALLE_ITALIA = 'Lungo Dora Agrigento 77, 10152 Torino (TO)';
+const DIR_ITALIA_DEF = NOMBRE_DEST + ' – ' + CALLE_ITALIA;
+// El original va SIEMPRE a nombre de Belén (pedido de Belén, 29/12/2026), aunque la dirección sea la de Mel.
+function dirConNombre(d) {
+  let s = String(d || '').trim();
+  if (!s) return DIR_ITALIA_DEF;
+  if (s.includes('–')) s = s.split('–').slice(1).join('–').trim();
+  else if (/carucho/i.test(s)) s = CALLE_ITALIA;
+  if (!s) s = CALLE_ITALIA;
+  return NOMBRE_DEST + ' – ' + s;
+}
+function dirItalia() { try { const v = localStorage.getItem('zit_dir_italia'); const d = dirConNombre(v); if (v && v !== d) localStorage.setItem('zit_dir_italia', d); return d; } catch (e) { return DIR_ITALIA_DEF; } }
 function fmtLargo(d) { if (!d) return ''; const [y, m, dd] = String(d).slice(0, 10).split('-'); return `${dd}/${m}/${y}`; }
 function nombreAvo(a) { return String(a.avo || a.persona || '').trim().replace(/\s+/g, ' '); }
 function copiarTxt(t, msg) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(msg || 'Copiado ✓')).catch(() => toast('No se pudo copiar', 'err')); }
@@ -2589,7 +2600,7 @@ function refrescarPedido() {
   const modoEl = document.querySelector('input[name="pd-modo"]:checked');
   const o = {
     modo: modoEl ? modoEl.value : 'nuevo', plurilingue: v('pd-plur').checked, integrale: v('pd-int').checked,
-    original: v('pd-orig').checked, delega: v('pd-del').checked, dir: v('pd-dir').value.trim() || DIR_ITALIA_DEF,
+    original: v('pd-orig').checked, delega: v('pd-del').checked, dir: dirConNombre(v('pd-dir').value),
     fechaEnv: st && st.ult_env
   };
   const g = genPEC(tmp, o);
