@@ -470,6 +470,9 @@ body{background:var(--bg);color:var(--grd)}
 .user-chip{background:var(--grl);color:var(--grd);border-radius:999px}
 .user-chip button{background:var(--rosa);color:#fff}
 .user-chip button:hover{background:#C93468}
+.btn-copia{display:none;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;background:var(--grl);color:var(--grd);margin-right:8px;white-space:nowrap}
+.btn-copia:hover{filter:brightness(.95)}
+.btn-copia[disabled]{opacity:.6;cursor:wait}
 
 /* ---------- BUSCADOR Y BOTONES ---------- */
 /* habia dos lupas: la del recuadro y la del texto. Queda la del texto. */
@@ -656,6 +659,7 @@ body{background:var(--bg);color:var(--grd)}
 <button class="htab" id="tab-admin" style="display:none" onclick="cambiar('admin')" data-tab="admin">🗺️ Comunas Admin <span class="admin-badge">🔒</span></button>
 <button class="htab" id="tab-pec" style="display:none" onclick="cambiar('pec')" data-tab="pec">📬 PEC Comunas <span class="admin-badge">🔒</span></button>
 </div>
+<button type="button" class="btn-copia" id="btn-copia" onclick="bajarCopia()" title="Bajar una copia en Excel para tenerla sin internet">⬇️ Bajar copia</button>
 <div class="user-chip" id="user-chip" style="display:none">👤 <span id="user-name"></span><button type="button" onclick="cambiarUsuario()" title="Cerrar sesión y entrar con otro usuario">Salir</button></div>
 <div class="gchip">
 <div class="gdot" style="background:var(--am)"></div>
@@ -1618,6 +1622,7 @@ async function entrarComo(user) {
   document.getElementById('login-overlay').style.display = 'none';
   document.getElementById('user-name').textContent = gestorActual || 'Sin nombre';
   document.getElementById('user-chip').style.display = 'flex';
+  document.getElementById('btn-copia').style.display = 'flex';
   document.getElementById('tab-admin').style.display = rolActual === 'admin' ? 'flex' : 'none';
   document.getElementById('tab-pec').style.display = rolActual === 'admin' ? 'flex' : 'none';
   // Fichas PEC (solo Belén y Germán): cuando llegan, se re-dibujan las tablas con el chip de cada comuna
@@ -2636,6 +2641,104 @@ function dirItalia() { try { const v = localStorage.getItem('zit_dir_italia'); c
 function fmtLargo(d) { if (!d) return ''; const [y, m, dd] = String(d).slice(0, 10).split('-'); return `${dd}/${m}/${y}`; }
 function nombreAvo(a) { return String(a.avo || a.persona || '').trim().replace(/\s+/g, ' '); }
 function copiarTxt(t, msg) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(msg || 'Copiado ✓')).catch(() => toast('No se pudo copiar', 'err')); }
+
+// =============================================
+// BAJAR COPIA EN EXCEL (para tener Actas Italia sin internet)
+// =============================================
+function cargarExcelJS() {
+  if (window.ExcelJS) return Promise.resolve();
+  return new Promise((ok, mal) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';
+    sc.onload = ok; sc.onerror = () => mal(new Error('No se pudo cargar el generador de Excel'));
+    document.head.appendChild(sc);
+  });
+}
+function hojaLinda(wb, nombre, columnas, filas, colorTitulo) {
+  const ws = wb.addWorksheet(nombre, { views: [{ state: 'frozen', ySplit: 1 }] });
+  ws.columns = columnas.map(c => ({ header: c.t, key: c.k, width: c.w || 18 }));
+  filas.forEach(f => ws.addRow(f));
+  const head = ws.getRow(1);
+  head.height = 22;
+  head.eachCell(c => {
+    c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF' + (colorTitulo || '16213A') } };
+    c.font = { bold: true, color: { argb: 'FFFFFFFF' }, name: 'Calibri', size: 11 };
+    c.alignment = { vertical: 'middle', wrapText: true };
+  });
+  for (let i = 2; i <= ws.rowCount; i++) {
+    const r = ws.getRow(i);
+    r.eachCell({ includeEmpty: true }, c => {
+      c.alignment = { vertical: 'top', wrapText: true };
+      c.font = { name: 'Calibri', size: 10, color: { argb: 'FF3B4457' } };
+      if (i % 2 === 0) c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFDF8EF' } };
+      c.border = { bottom: { style: 'thin', color: { argb: 'FFECE4D6' } } };
+    });
+  }
+  ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: columnas.length } };
+  return ws;
+}
+async function bajarCopia() {
+  const btn = document.getElementById('btn-copia');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Armando…'; }
+  try {
+    await cargarExcelJS();
+    const admin = esAdminPEC();
+    const ETAPA = { pedida: 'Pedida', reclamada: 'Reclamada', entregada: 'Entregada', negativa: 'Negativa' };
+    const base = [
+      { t: 'ID', k: 'id', w: 7 }, { t: 'Cargada', k: 'fecha', w: 11 }, { t: 'Acta de', k: 'avo', w: 30 },
+      { t: 'Tipo', k: 'tipo', w: 13 }, { t: 'Comuna', k: 'comuna', w: 24 }, { t: 'Provincia', k: 'provincia', w: 14 },
+      { t: 'Padres', k: 'padres', w: 26 }, { t: 'Cliente', k: 'cliente', w: 22 }, { t: 'Parentesco', k: 'parentesco', w: 12 },
+      { t: 'Pedida por', k: 'pedidaBy', w: 12 }, { t: 'Etapa', k: 'etapa', w: 11 }, { t: 'Novedad', k: 'novedad', w: 40 },
+      { t: 'Notas', k: 'notas', w: 40 }
+    ];
+    const extraPEC = [
+      { t: 'Estado PEC', k: 'pecEstado', w: 13 }, { t: 'Qué hacer (PEC)', k: 'pecNota', w: 50 },
+      { t: 'Último envío', k: 'pecEnv', w: 12 }, { t: 'Última respuesta', k: 'pecResp', w: 13 }
+    ];
+    const fila = a => {
+      const o = { id: a.id, fecha: a.fecha ? fmtLargo(a.fecha) : '', avo: nombreAvo(a), tipo: a.tipo, comuna: a.comuna, provincia: a.provincia,
+        padres: a.padres, cliente: a.cliente, parentesco: a.parentesco, pedidaBy: a.pedidaBy, etapa: ETAPA[a.etapa] || a.etapa || '',
+        novedad: a.novedad, notas: a.notas };
+      if (admin) {
+        const r = (typeof PEC_ACTA !== 'undefined' && PEC_ACTA) ? PEC_ACTA[a.id] : null;
+        o.pecEstado = r ? r.estado : ''; o.pecNota = r ? (r.nota || '') : '';
+        o.pecEnv = r && r.ult_env ? fmtLargo(r.ult_env) : ''; o.pecResp = r && r.ult_resp ? fmtLargo(r.ult_resp) : '';
+      }
+      return o;
+    };
+    const cols = admin ? base.concat(extraPEC) : base;
+    const wb = new ExcelJS.Workbook();
+    wb.creator = 'Zittano'; wb.created = new Date();
+    hojaLinda(wb, 'En proceso', cols, (D.proceso || []).map(fila), '16213A');
+    hojaLinda(wb, 'Finalizados', base, (D.finalizados || []).map(fila), '6B7385');
+    if (admin && Array.isArray(PEC) && PEC.length) {
+      const cc = [
+        { t: 'Comuna', k: 'comuna', w: 24 }, { t: 'Sigla', k: 'sigla', w: 7 }, { t: 'Región', k: 'region', w: 14 },
+        { t: 'PEC', k: 'emails', w: 34 }, { t: 'Semáforo', k: 'semaforo', w: 10 }, { t: 'Pide busta', k: 'pide_busta', w: 11 },
+        { t: 'Costo', k: 'costo', w: 18 }, { t: 'Requisitos', k: 'requisitos', w: 30 }, { t: 'Demora (días)', k: 'demora_dias', w: 11 },
+        { t: 'Pedidos', k: 'n_pedidos', w: 9 }, { t: 'Respuestas', k: 'n_respuestas', w: 10 }, { t: 'Último pedido', k: 'ultimo_pedido', w: 12 },
+        { t: 'Última respuesta', k: 'ultima_respuesta', w: 13 }, { t: 'Qué hacer', k: 'que_hacer', w: 40 }, { t: 'Historia', k: 'resumen', w: 60 }
+      ];
+      const fc = PEC.map(p => ({ comuna: p.comuna, sigla: p.sigla, region: p.region, emails: (p.emails || []).join(', '), semaforo: p.semaforo,
+        pide_busta: p.pide_busta, costo: p.costo, requisitos: p.requisitos, demora_dias: p.demora_dias, n_pedidos: p.n_pedidos,
+        n_respuestas: p.n_respuestas, ultimo_pedido: p.ultimo_pedido ? fmtLargo(p.ultimo_pedido) : '',
+        ultima_respuesta: p.ultima_respuesta ? fmtLargo(p.ultima_respuesta) : '', que_hacer: p.que_hacer, resumen: p.resumen }))
+        .sort((x, y) => String(x.comuna).localeCompare(String(y.comuna)));
+      hojaLinda(wb, 'Comunas PEC', cc, fc, '0A8F4A');
+    }
+    const buf = await wb.xlsx.writeBuffer();
+    const hoy = new Date(); const dd = String(hoy.getDate()).padStart(2, '0'), mm = String(hoy.getMonth() + 1).padStart(2, '0');
+    const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = `Actas Italia - copia ${dd}-${mm}-${hoy.getFullYear()}.xlsx`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Copia descargada ✓ Abrila en Excel sin internet');
+  } catch (e) {
+    console.error(e); toast('No se pudo armar la copia: ' + (e.message || e), 'err');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '⬇️ Bajar copia'; }
+  }
+}
 
 async function cargarActasPEC() {
   const { data, error } = await sb.from('actas_pec').select('*');
