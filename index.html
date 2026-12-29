@@ -2434,12 +2434,12 @@ const TIPO_IT = { 'Nacimiento': 'nascita', 'Matrimonio': 'matrimonio', 'Defunci�
 const NOMBRE_DEST = 'Maria Belén Daniela Loccisano';
 const CALLE_ITALIA = 'Lungo Dora Agrigento 77, 10152 Torino (TO)';
 const DIR_ITALIA_DEF = NOMBRE_DEST + ' – ' + CALLE_ITALIA;
-// El original va SIEMPRE a nombre de Belén (pedido de Belén, 29/12/2026), aunque la dirección sea la de Mel.
+// El original va SIEMPRE a nombre de Belén (pedido de Belén, 29/12/2026). Nunca otro nombre: solo la dirección.
 function dirConNombre(d) {
   let s = String(d || '').trim();
   if (!s) return DIR_ITALIA_DEF;
   if (s.includes('–')) s = s.split('–').slice(1).join('–').trim();
-  else if (/carucho/i.test(s)) s = CALLE_ITALIA;
+  else if (/lungo dora agrigento/i.test(s)) s = CALLE_ITALIA;
   if (!s) s = CALLE_ITALIA;
   return NOMBRE_DEST + ' – ' + s;
 }
