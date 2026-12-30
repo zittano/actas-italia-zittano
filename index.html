@@ -2772,9 +2772,8 @@ function genPEC(a, o) {
   if (tipo === 'nascita') det += `, nato/a ${/^a/i.test(com) ? 'ad' : 'a'} ${com}${/^\d{4}$/.test(f) ? ` nell'anno ${f}` : (f ? ` il ${f}` : '')}`;
   else if (f) det += ` (${f})`;
   if (String(a.padres || '').trim()) det += `, figlio/a di ${String(a.padres).trim()}`;
-  const env = o.original
-    ? `\n\nVi chiedo di inviarmi il documento tramite PEC e, se possibile, l'originale cartaceo al seguente indirizzo in Italia:\n${o.dir}`
-    : `\n\nVi chiedo di inviarmi il documento tramite PEC.`;
+  // Belén (30/12/2026): el original en papel por correo es OBLIGATORIO; la copia por PEC sola no sirve.
+  const env = `\n\nVi chiedo di inviarmi l'originale cartaceo per posta al seguente indirizzo in Italia:\n${o.dir}\n\nÈ indispensabile ricevere l'originale cartaceo: la sola copia inviata tramite PEC non è sufficiente per la pratica.`;
   const costi = `\n\nSe sono previsti diritti, contributi o l'invio di una busta preaffrancata, vi prego di indicarmi importo e modalità.`
     + (o.delega ? ` Se necessario, posso inviarvi la delega del discendente con i documenti d'identità.` : '');
   const firma = `\n\nRingrazio per la collaborazione.\nDistinti saluti,\nMaria Belén Daniela Loccisano\nbloccisano@pec.it`;
@@ -2789,7 +2788,7 @@ function genPEC(a, o) {
     corpo = `${saludo}\n\ncon la presente chiedo cortesemente il rilascio di ${docsTxt} dell'${det}, necessario per la pratica di riconoscimento della cittadinanza italiana iure sanguinis di un discendente.` + env + costi + firma;
     es = `Pide ${docsTxt} del acta de ${String(a.tipo || '').toLowerCase()} de ${nombreAvo(a)} para un trámite de ciudadanía.`;
   }
-  es += o.original ? ` Que la manden por PEC y el original en papel a: ${o.dir}.` : ' Que la manden por PEC.';
+  es += ` Que manden el original en papel POR CORREO a: ${o.dir} (la copia por PEC sola no sirve).`;
   es += ' Pregunta si hay que pagar algo o mandar busta.' + (o.delega ? ' Ofrece mandar la delega.' : '');
   return { ogg, corpo, es };
 }
@@ -2854,7 +2853,7 @@ function abrirPedido(id) {
     <div class="pd-opts">
       <label><input type="checkbox" id="pd-plur" checked onchange="refrescarPedido()"> Estratto plurilingüe</label>
       <label><input type="checkbox" id="pd-int" checked onchange="refrescarPedido()"> Copia integral</label>
-      <label><input type="checkbox" id="pd-orig" checked onchange="refrescarPedido()"> Original en papel a Italia</label>
+      <label title="Siempre: la copia por PEC sola no sirve"><input type="checkbox" id="pd-orig" checked disabled> 📮 Original en papel por correo (siempre)</label>
       <label><input type="checkbox" id="pd-del" onchange="refrescarPedido()"> Ofrecer delega</label>
     </div>
     <div class="pd-lbl">Dirección en Italia</div>
@@ -2892,7 +2891,7 @@ function refrescarPedido() {
   const modoEl = document.querySelector('input[name="pd-modo"]:checked');
   const o = {
     modo: modoEl ? modoEl.value : 'nuevo', plurilingue: v('pd-plur').checked, integrale: v('pd-int').checked,
-    original: v('pd-orig').checked, delega: v('pd-del').checked, dir: dirConNombre(v('pd-dir').value),
+    original: true, delega: v('pd-del').checked, dir: dirConNombre(v('pd-dir').value),
     fechaEnv: st && st.ult_env
   };
   const g = genPEC(tmp, o);
