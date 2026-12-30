@@ -2773,7 +2773,7 @@ function genPEC(a, o) {
   else if (f) det += ` (${f})`;
   if (String(a.padres || '').trim()) det += `, figlio/a di ${String(a.padres).trim()}`;
   // Belén (30/12/2026): el original en papel por correo es OBLIGATORIO; la copia por PEC sola no sirve.
-  const env = `\n\nVi chiedo di inviarmi l'originale cartaceo per posta al seguente indirizzo in Italia:\n${o.dir}\n\nÈ indispensabile ricevere l'originale cartaceo: la sola copia inviata tramite PEC non è sufficiente per la pratica.`;
+  const env = `\n\nVi chiedo di inviarmi il documento esclusivamente in originale cartaceo, per posta, al seguente indirizzo in Italia:\n${o.dir}\n\nÈ indispensabile ricevere l'originale cartaceo per posta: la copia inviata tramite PEC non è valida per la pratica.`;
   const costi = `\n\nSe sono previsti diritti, contributi o l'invio di una busta preaffrancata, vi prego di indicarmi importo e modalità.`
     + (o.delega ? ` Se necessario, posso inviarvi la delega del discendente con i documenti d'identità.` : '');
   const firma = `\n\nRingrazio per la collaborazione.\nDistinti saluti,\nMaria Belén Daniela Loccisano\nbloccisano@pec.it`;
